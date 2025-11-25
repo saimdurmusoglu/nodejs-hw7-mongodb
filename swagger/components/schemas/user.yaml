@@ -1,0 +1,20 @@
+type: object
+required:
+  - email
+  - password
+properties:
+  _id:
+    type: string
+    example: "64b7f..."
+  name:
+    type: string
+    example: "John Doe"
+  email:
+    type: string
+    format: email
+    example: "john@example.com"
+  password:
+    type: string
+    format: password
+    example: "password123"
+    description: En az 8 karakterli şifre

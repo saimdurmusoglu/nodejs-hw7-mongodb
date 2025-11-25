@@ -1,0 +1,12 @@
+tags:
+  - Auth
+summary: Çıkış Yap
+description: Kullanıcı oturumunu sonlandırır ve token'ı geçersiz kılar.
+operationId: logoutUser
+security:
+  - bearerAuth: []
+responses:
+  '204':
+    description: Başarıyla çıkış yapıldı (İçerik dönmez)
+  '401':
+    description: Yetkisiz işlem (Token eksik veya geçersiz)

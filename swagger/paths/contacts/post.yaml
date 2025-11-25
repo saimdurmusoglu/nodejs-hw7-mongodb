@@ -1,0 +1,40 @@
+tags:
+  - Contacts
+summary: Yeni kişi ekle
+description: Veritabanına yeni bir kişi ekler.
+security:
+  - bearerAuth: []
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        required:
+          - name
+          - email
+          - phone
+        properties:
+          name:
+            type: string
+            example: "Allen Raymond"
+          email:
+            type: string
+            example: "allen@example.com"
+          phone:
+            type: string
+            example: "(992) 914-3792"
+          favorite:
+            type: boolean
+            example: false
+responses:
+  '201':
+    description: Kişi başarıyla oluşturuldu
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/contact.yaml'
+  '400':
+    description: Eksik veya hatalı veri girişi
+  '401':
+    description: Yetkisiz erişim

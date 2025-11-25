@@ -1,0 +1,28 @@
+tags:
+  - Contacts
+summary: Kişi sil
+description: ID'si belirtilen kişiyi veritabanından siler.
+security:
+  - bearerAuth: []
+parameters:
+  - in: path
+    name: contactId
+    required: true
+    schema:
+      type: string
+    description: Silinecek kişinin ID'si
+responses:
+  '200':
+    description: Kişi başarıyla silindi
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "contact deleted"
+  '404':
+    description: Kişi bulunamadı
+  '401':
+    description: Yetkisiz erişim

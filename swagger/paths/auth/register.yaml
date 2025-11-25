@@ -1,0 +1,45 @@
+tags:
+  - Auth
+summary: Kullanıcı Kaydı
+description: Yeni bir kullanıcı hesabı oluşturur.
+operationId: registerUser
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        required:
+          - name
+          - email
+          - password
+        properties:
+          name:
+            type: string
+            example: "John Doe"
+          email:
+            type: string
+            format: email
+            example: "john@example.com"
+          password:
+            type: string
+            format: password
+            example: "example123"
+responses:
+  '201':
+    description: Kullanıcı başarıyla oluşturuldu
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: integer
+              example: 201
+            message:
+              type: string
+              example: "Successfully registered a user!"
+            data:
+              $ref: '../../components/schemas/user.yaml'
+  '409':
+    description: E-posta adresi zaten kullanımda

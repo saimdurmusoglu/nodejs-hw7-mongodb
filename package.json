@@ -1,0 +1,49 @@
+{
+  "name": "nodejs-hw7-mongodb",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "build": "npm run build-docs",
+    "build-docs": "redocly bundle docs/openapi.yaml --ext json -o docs/swagger.json",
+    "preview-docs": "redocly preview-docs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saimdurmusoglu/nodejs-hw7-mongodb.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/saimdurmusoglu/nodejs-hw7-mongodb/issues"
+  },
+  "homepage": "https://github.com/saimdurmusoglu/nodejs-hw7-mongodb#readme",
+  "devDependencies": {
+    "@redocly/cli": "^2.12.0",
+    "eslint": "^9.39.1",
+    "nodemon": "^3.1.10"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cloudinary": "^2.8.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "http-errors": "^2.0.1",
+    "joi": "^18.0.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.20.0",
+    "mongoose": "^8.19.3",
+    "multer": "^2.0.2",
+    "multer-storage-cloudinary": "^2.2.1",
+    "nodemailer": "^7.0.10",
+    "pino": "^10.1.0",
+    "pino-http": "^11.0.0",
+    "swagger-ui-express": "^5.0.1"
+  }
+}

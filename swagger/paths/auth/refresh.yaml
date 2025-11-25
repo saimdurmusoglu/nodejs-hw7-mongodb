@@ -1,0 +1,29 @@
+tags:
+  - Auth
+summary: Oturumu Yenile
+description: Mevcut oturum çerezlerini (cookies) kullanarak yeni bir Access Token alır.
+operationId: refreshUser
+security:
+  - bearerAuth: [] 
+responses:
+  '200':
+    description: Token başarıyla yenilendi
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: integer
+              example: 200
+            message:
+              type: string
+              example: "Successfully refreshed a session!"
+            data:
+              type: object
+              properties:
+                accessToken:
+                  type: string
+                  example: "eyJhbGciOiJIUzI1..."
+  '401':
+    description: Session bulunamadı veya süresi dolmuş

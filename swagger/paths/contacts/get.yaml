@@ -1,0 +1,34 @@
+get:
+  tags:
+    - Contacts
+  summary: Kişileri listele
+  description: Kayıtlı tüm kişileri sayfalı (pagination) olarak getirir.
+  security:
+    - bearerAuth: []
+  parameters:
+    - in: query
+      name: page
+      schema:
+        type: integer
+      description: Sayfa numarası
+    - in: query
+      name: limit
+      schema:
+        type: integer
+      description: Sayfa başına kayıt sayısı
+    - in: query
+      name: favorite
+      schema:
+        type: boolean
+      description: Favori durumuna göre filtrele
+  responses:
+    '200':
+      description: Başarılı işlem
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../../components/schemas/contact.yaml'
+    '401':
+      description: Yetkisiz erişim (Token yok veya geçersiz)

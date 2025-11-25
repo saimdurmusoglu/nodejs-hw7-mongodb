@@ -1,0 +1,24 @@
+tags:
+  - Contacts
+summary: ID ile kişi getir
+description: ID'si belirtilen kişinin detaylarını getirir.
+security:
+  - bearerAuth: []
+parameters:
+  - in: path
+    name: contactId
+    required: true
+    schema:
+      type: string
+    description: Kişinin ID'si
+responses:
+  '200':
+    description: Kişi bulundu
+    content:
+      application/json:
+        schema:
+          $ref: '../../../components/schemas/contact.yaml'
+  '404':
+    description: Kişi bulunamadı
+  '401':
+    description: Yetkisiz erişim

@@ -1,0 +1,43 @@
+tags:
+  - Contacts
+summary: Kişi güncelle (Status/Info)
+description: Kişinin bilgilerini (örneğin favori durumunu) günceller.
+security:
+  - bearerAuth: []
+parameters:
+  - in: path
+    name: contactId
+    required: true
+    schema:
+      type: string
+    description: Güncellenecek kişinin ID'si
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          name:
+            type: string
+          email:
+            type: string
+          phone:
+            type: string
+          favorite:
+            type: boolean
+            description: Favori durumunu güncellemek için
+            example: true
+responses:
+  '200':
+    description: Güncelleme başarılı
+    content:
+      application/json:
+        schema:
+          $ref: '../../../components/schemas/contact.yaml'
+  '400':
+    description: Hatalı veri (body eksik)
+  '404':
+    description: Kişi bulunamadı
+  '401':
+    description: Yetkisiz erişim
